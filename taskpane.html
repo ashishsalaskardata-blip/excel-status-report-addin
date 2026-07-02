@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Status Report</title>
+  <link rel="stylesheet" href="taskpane.css" />
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="mark">PR</div>
+      <div>
+        <h1>Project Status Report</h1>
+        <p class="subtitle">Turn selected data into a formatted summary</p>
+      </div>
+    </header>
+
+    <section class="step">
+      <div class="step-number">1</div>
+      <div class="step-body">
+        <h2>Select your data</h2>
+        <p>Highlight the range on your sheet, including the header row. Include a <strong>Status</strong> column. <strong>Owner</strong> and <strong>Due Date</strong> columns are optional but unlock more of the report.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-number">2</div>
+      <div class="step-body">
+        <h2>Generate</h2>
+        <button id="generate-btn" class="primary-btn">
+          <span class="btn-icon">▤</span>
+          Generate Report
+        </button>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <details class="help">
+      <summary>Expected columns</summary>
+      <ul>
+        <li><strong>Task Name</strong> — required</li>
+        <li><strong>Status</strong> — required (e.g. Not Started, In Progress, Blocked, Done)</li>
+        <li><strong>Owner</strong> — optional</li>
+        <li><strong>Due Date</strong> — optional</li>
+        <li><strong>Priority</strong> — optional</li>
+      </ul>
+      <p>Column order doesn't matter — the add-in matches columns by their header text.</p>
+    </details>
+
+    <footer class="app-footer">
+      Report is written to a sheet named <strong>Report</strong>, replacing any previous version.
+    </footer>
+  </div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
